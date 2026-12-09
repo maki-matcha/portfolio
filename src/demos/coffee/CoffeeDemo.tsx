@@ -209,13 +209,16 @@ export default function CoffeeDemo() {
       </DemoSection>
 
       {/* Origins */}
-      <DemoSection id="beans">
-        <div className="grid grid-cols-1 gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] lg:items-center lg:gap-12">
+      <section id="beans" className="relative isolate scroll-mt-20 overflow-hidden" style={{ background: 'var(--d-bg)' }}>
+        {/* Faded beans photo behind the whole section; multiply keeps the section's own beige showing through */}
+        <img src={beans} alt="" aria-hidden="true" loading="lazy" decoding="async" className="absolute inset-0 -z-10 size-full object-cover opacity-[0.22] mix-blend-multiply" />
+        <div aria-hidden="true" className="absolute inset-0 -z-10" style={{ background: 'radial-gradient(ellipse at 30% 50%, color-mix(in srgb, var(--d-bg) 55%, transparent) 0%, transparent 70%)' }} />
+        <div className="wrap py-12 md:py-20">
+        <div className="grid grid-cols-1 gap-8 xl:grid-cols-[minmax(0,1fr)_minmax(0,2.2fr)] xl:items-center xl:gap-12">
           <div>
             <DemoHeading eyebrow="Bean origins" title="Grown in the Philippines" text="Three farms, three very different cups. Bags available at the counter (250 g, from ₱420)." />
-            <img src={beans} alt="Roasted coffee beans" loading="lazy" className="mt-6 aspect-[4/3] w-full object-cover" style={{ borderRadius: 'var(--d-radius)' }} />
           </div>
-          <ul className="grid grid-cols-1 gap-4 self-center sm:grid-cols-3 lg:grid-cols-1 xl:grid-cols-3">
+          <ul className="grid grid-cols-1 gap-4 sm:grid-cols-3">
             {origins.map((o) => (
               <li key={o.name} className="border p-5" style={{ borderColor: 'var(--d-line)', borderRadius: 'var(--d-radius)', background: 'var(--d-surface)' }}>
                 <LuMountain aria-hidden="true" size={22} style={{ color: 'var(--d-accent)' }} />
@@ -233,7 +236,8 @@ export default function CoffeeDemo() {
             ))}
           </ul>
         </div>
-      </DemoSection>
+        </div>
+      </section>
 
       {/* Visit */}
       <DemoSection id="visit" tone="surface">
