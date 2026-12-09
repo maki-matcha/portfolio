@@ -9,7 +9,6 @@ import { demos, type DemoMeta } from '../content/demos'
 import { profile } from '../content/profile'
 import { credits } from './credits'
 import { paletteVars } from './palettes'
-import { demoHeroes } from '../components/DemoThumb'
 
 /**
  * Wraps every demo: slim portfolio-themed bar on top, the demo itself in its own palette/typeface,
@@ -20,7 +19,7 @@ export function DemoShell({ slug, children, getList }: { slug: DemoMeta['slug'];
   const subject = encodeURIComponent(`I want a site like the ${demo.brand} demo`)
   return (
     <>
-      <Seo title={`${demo.brand} — ${demo.type} demo`} description={`${demo.pitch} A demo site by ${profile.fullName}.`} image={demoHeroes[slug]} path={demo.path} />
+      <Seo title={`${demo.brand} — ${demo.type} demo`} description={`${demo.pitch} A demo site by ${profile.fullName}.`} image={demo.hero} path={demo.path} />
 
       {/* Portfolio bar */}
       <div className="sticky top-0 z-50 bg-ink text-ivory" style={{ fontFamily: 'var(--chakra-fonts-body)' }}>
@@ -38,7 +37,7 @@ export function DemoShell({ slug, children, getList }: { slug: DemoMeta['slug'];
       <div style={{ ...paletteVars(demo.swatch), background: 'var(--d-bg)', color: 'var(--d-fg)', fontFamily: 'var(--d-font)' }} className="demo-root">
         {children}
         <footer className="border-t" style={{ borderColor: 'var(--d-line)', background: 'var(--d-surface)' }}>
-          <div className="wrap grid grid-cols-1 gap-3 py-8 text-[14px] md:grid-cols-[minmax(0,1fr)_minmax(0,1.4fr)]" style={{ color: 'var(--d-muted)' }}>
+          <div className="wrap grid grid-cols-1 gap-6 py-10 text-[14px] md:grid-cols-[minmax(0,1fr)_minmax(0,1.4fr)] md:gap-10" style={{ color: 'var(--d-muted)' }}>
             <div>
               <p className="text-[18px] font-bold" style={{ color: 'var(--d-fg)' }}>
                 {demo.brand}

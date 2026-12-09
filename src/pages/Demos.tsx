@@ -19,8 +19,11 @@ export default function Demos() {
       <section aria-label="Demo sites" className="wrap section-y">
         <RevealGroup as="ul" className="grid grid-cols-1 gap-6 md:grid-cols-2">
           {demos.map((d, i) => (
-            <RevealItem as="li" key={d.slug}>
-              <Link to={d.path} className="group flex h-full flex-col rounded-md border border-line bg-ivory p-3 transition hover:-translate-y-0.5 hover:border-orange-500">
+            <RevealItem as="li" key={d.slug} className={demos.length % 2 === 1 && i === demos.length - 1 ? 'md:col-span-2' : ''}>
+              <Link
+                to={d.path}
+                className={`group flex h-full flex-col rounded-md border border-line bg-ivory p-3 transition hover:-translate-y-0.5 hover:border-orange-500 ${demos.length % 2 === 1 && i === demos.length - 1 ? 'lg:grid lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:items-center lg:gap-6' : ''}`}
+              >
                 <div className="relative aspect-[16/10] overflow-hidden rounded-sm border border-line">
                   <div className="size-full transition-transform duration-500 group-hover:scale-[1.04]">
                     <DemoThumb demo={d} />

@@ -57,7 +57,7 @@ export function DemoNav({ brand, mark, links, right }: { brand: string; mark?: R
 
 export const DemoSection = ({ id, children, className = '', tone = 'bg' }: { id?: string; children: ReactNode; className?: string; tone?: 'bg' | 'surface' }) => (
   <section id={id} className={`scroll-mt-32 ${className}`} style={{ background: tone === 'surface' ? 'var(--d-surface)' : 'var(--d-bg)' }}>
-    <div className="wrap section-y">{children}</div>
+    <div className="wrap py-12 md:py-20">{children}</div>
   </section>
 )
 

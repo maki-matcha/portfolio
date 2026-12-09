@@ -18,6 +18,7 @@ const ShopDemo = lazy(() => import('./demos/shop/ShopDemo'))
 const BookingDemo = lazy(() => import('./demos/booking/BookingDemo'))
 const CoffeeDemo = lazy(() => import('./demos/coffee/CoffeeDemo'))
 const RestaurantDemo = lazy(() => import('./demos/restaurant/RestaurantDemo'))
+const PcDemo = lazy(() => import('./demos/pc/PcDemo'))
 
 /** Keeps the old page on screen while it fades out. */
 function FrozenOutlet() {
@@ -90,6 +91,7 @@ export default function App() {
           <Route path="/demos/booking" element={<BookingDemo />} />
           <Route path="/demos/coffee" element={<CoffeeDemo />} />
           <Route path="/demos/restaurant" element={<RestaurantDemo />} />
+          <Route path="/demos/pc-parts" element={<PcDemo />} />
         </Route>
       </Routes>
       <AppToaster />

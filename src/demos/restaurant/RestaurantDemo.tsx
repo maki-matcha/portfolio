@@ -10,6 +10,12 @@ import lechon from '../../assets/demos/restaurant/green-plate.webp'
 import humba from '../../assets/demos/restaurant/pork-egg.webp'
 import inasal from '../../assets/demos/restaurant/chicken-egg.webp'
 import lumpia from '../../assets/demos/restaurant/lumpia.webp'
+import sinigang from '../../assets/demos/restaurant/sinigang.webp'
+import bulanglang from '../../assets/demos/restaurant/bulanglang.webp'
+import maruya from '../../assets/demos/restaurant/maruya.webp'
+import tapsilog from '../../assets/demos/restaurant/tapsilog.webp'
+import calamansi from '../../assets/demos/restaurant/calamansi.webp'
+import sago from '../../assets/demos/restaurant/sago.webp'
 import { DemoShell, makeCode, peso } from '../DemoShell'
 import { ChoiceGroup, DemoDialog, DemoHeading, DemoHero, DemoNav, DemoSection, QtyStepper, TextField } from '../kit'
 import { palettes } from '../palettes'
@@ -23,6 +29,7 @@ const categories: { id: string; label: string; dishes: Dish[] }[] = [
       { id: 'u1', name: 'Lola’s Humba', text: 'Pork belly braised low and slow in soy, vinegar, muscovado and star anise, with eggs.', price: 285, image: humba, alt: 'Braised pork belly with eggs', serves: '1–2', tag: 'Lola’s pick' },
       { id: 'u2', name: 'Lechon Kawali', text: 'Crisp-skinned pork belly with liver sauce and atchara.', price: 295, image: lechon, alt: 'Crispy fried pork belly pieces', serves: '1–2' },
       { id: 'u3', name: 'Chicken Inasal Silog', text: 'Annatto-basted grilled chicken, garlic rice and a fried egg.', price: 215, image: inasal, alt: 'Grilled chicken with rice and a fried egg', serves: '1' },
+      { id: 'u4', name: 'Tapsilog', text: 'Sweet-cured beef tapa, garlic rice and a sunny-side-up egg.', price: 225, image: tapsilog, alt: 'Beef tapa with garlic rice and a fried egg', serves: '1' },
     ],
   },
   {
@@ -30,16 +37,16 @@ const categories: { id: string; label: string; dishes: Dish[] }[] = [
     label: 'Sabaw',
     dishes: [
       { id: 's1', name: 'Bulalo', text: 'Beef shank and marrow simmered for six hours with corn and pechay.', price: 420, image: bulalo, alt: 'Beef bone marrow soup with corn and vegetables', serves: '2–3', tag: 'Bestseller' },
-      { id: 's2', name: 'Sinigang na Hipon', text: 'Shrimp in sour tamarind broth with kangkong, radish and sitaw.', price: 365, serves: '2' },
+      { id: 's2', name: 'Sinigang na Isda', text: 'Fish in a sour tamarind broth with tomatoes, radish and sitaw.', price: 365, image: sinigang, alt: 'Fish and vegetables in an orange sour broth', serves: '2' },
+      { id: 's3', name: 'Bulanglang', text: 'Lola’s Batangas vegetable soup — squash, kangkong, okra and tomatoes.', price: 195, image: bulanglang, alt: 'Vegetables simmering in a tomato broth', serves: '2' },
     ],
   },
   {
     id: 'gulay',
-    label: 'Gulay & merienda',
+    label: 'Merienda',
     dishes: [
       { id: 'g1', name: 'Lumpiang Gulay (6)', text: 'Crisp vegetable spring rolls with sweet-sour vinegar dip.', price: 145, image: lumpia, alt: 'Vegetable spring rolls on a banana leaf' },
-      { id: 'g2', name: 'Pinakbet', text: 'Squash, okra, eggplant and ampalaya with bagoong.', price: 185, serves: '2' },
-      { id: 'g3', name: 'Turon (3)', text: 'Banana and langka in a caramelised wrapper.', price: 90 },
+      { id: 'g3', name: 'Maruya (4)', text: 'Saba banana fritters rolled in brown sugar. Best while warm.', price: 90, image: maruya, alt: 'Fried banana fritters with sugar on a plate' },
     ],
   },
   {
@@ -50,12 +57,11 @@ const categories: { id: string; label: string; dishes: Dish[] }[] = [
     ],
   },
   {
-    id: 'extras',
-    label: 'Rice & drinks',
+    id: 'drinks',
+    label: 'Drinks',
     dishes: [
-      { id: 'x1', name: 'Garlic Rice', text: 'Fried with plenty of toasted garlic.', price: 45 },
-      { id: 'x2', name: 'Calamansi Juice', text: 'Freshly squeezed, lightly sweet.', price: 70 },
-      { id: 'x3', name: 'Sago’t Gulaman', text: 'Brown-sugar syrup, pearls and jelly over ice.', price: 65 },
+      { id: 'x2', name: 'Calamansi Juice', text: 'Freshly squeezed, lightly sweet, over lots of ice.', price: 70, image: calamansi, alt: 'Glass of citrus juice with fresh limes' },
+      { id: 'x3', name: 'Sago’t Gulaman', text: 'Brown-sugar syrup, pearls and jelly over ice.', price: 65, image: sago, alt: 'Iced drink with jelly in a cup' },
     ],
   },
 ]
@@ -187,7 +193,7 @@ export default function RestaurantDemo() {
       </DemoHero>
 
       <DemoSection id="menu">
-        <DemoHeading eyebrow="Menu" title="Today’s kusina" text="Prices include rice where noted. Cooked fresh daily from 10 AM until sold out." />
+        <DemoHeading eyebrow="Menu" title="Today’s kusina" text="Every ulam comes with garlic rice. Cooked fresh daily from 10 AM until sold out." />
         <nav aria-label="Menu categories" className="sticky top-[108px] z-20 -mx-5 mt-6 overflow-x-auto border-y px-5 py-2 md:mx-0 md:rounded-[var(--d-radius)] md:border md:px-3" style={{ background: 'var(--d-bg)', borderColor: 'var(--d-line)' }}>
           <ul className="flex gap-2 whitespace-nowrap">
             {categories.map((c) => (

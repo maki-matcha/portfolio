@@ -31,6 +31,11 @@ export const palettes = {
     primary: '#2F6B3F', onPrimary: '#FFFFFF', error: '#B3261E', accent: '#F2B33D', link: '#2F6B3F',
     font: `'Nunito Variable', system-ui, sans-serif`, radius: '14px',
   },
+  pc: {
+    bg: '#0E1116', surface: '#161B23', fg: '#EEF1F6', muted: '#A7B0BF', line: '#2A3240',
+    primary: '#C6F432', onPrimary: '#0E1116', error: '#FF7A7A', accent: '#5CC8FF', link: '#C6F432',
+    font: `'Space Grotesk Variable', system-ui, sans-serif`, radius: '8px',
+  },
 } satisfies Record<string, DemoPalette>
 
 export const paletteVars = (p: DemoPalette) =>

@@ -164,7 +164,7 @@ export default function CaseStudyPage() {
       </section>
 
       <div className="mt-10">
-        <PrevNextBar current={c.path} back={{ to: '/work', label: 'Back to all work' }} />
+        <PrevNextBar current={c.path} back={{ to: '/work', label: 'Back to all work' }} flushBottom />
       </div>
     </>
   )

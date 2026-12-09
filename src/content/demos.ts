@@ -1,7 +1,13 @@
 import { palettes, type DemoPalette } from '../demos/palettes'
+import { caseStudies } from './projects'
+import shopHero from '../assets/demos/shop/hero.webp'
+import bookingHero from '../assets/demos/booking/hero.webp'
+import coffeeHero from '../assets/demos/coffee/hero.webp'
+import restaurantHero from '../assets/demos/restaurant/hero.webp'
+import pcHero from '../assets/demos/pc/hero.webp'
 
 export type DemoMeta = {
-  slug: 'shop' | 'booking' | 'coffee' | 'restaurant'
+  slug: 'shop' | 'booking' | 'coffee' | 'restaurant' | 'pc'
   path: string
   brand: string
   type: string
@@ -10,6 +16,7 @@ export type DemoMeta = {
   features: string[]
   /** Swatches for the index card (the demo's own palette). */
   swatch: DemoPalette
+  hero: string
 }
 
 export const demosIntro = 'Sample sites showing what I can build for your business.'
@@ -24,6 +31,7 @@ export const demos: DemoMeta[] = [
     pitch: 'Handwoven Filipino home goods with filters, a cart drawer and a full checkout flow.',
     features: ['Category + price filters', 'Stable sorting', 'Product dialog', 'Cart drawer', 'Checkout'],
     swatch: palettes.shop,
+    hero: shopHero,
   },
   {
     slug: 'booking',
@@ -34,6 +42,7 @@ export const demos: DemoMeta[] = [
     pitch: 'Pick a service, a stylist, a date and a time — then get a booking code.',
     features: ['Service picker', 'Staff picker', 'Calendar', 'Time slots', 'Booking code'],
     swatch: palettes.booking,
+    hero: bookingHero,
   },
   {
     slug: 'coffee',
@@ -44,6 +53,7 @@ export const demos: DemoMeta[] = [
     pitch: 'A neighbourhood café site for local beans from Benguet and Batangas.',
     features: ['Photo hero', 'Tabbed menu', 'Bean origins', 'Hours + map', 'Pickup CTA'],
     swatch: palettes.coffee,
+    hero: coffeeHero,
   },
   {
     slug: 'restaurant',
@@ -54,11 +64,23 @@ export const demos: DemoMeta[] = [
     pitch: 'Filipino home cooking with add-to-order, pickup or delivery, and an order summary.',
     features: ['Menu by category', 'Quantity stepper', 'Order cart', 'Pickup / delivery', 'Confirmation'],
     swatch: palettes.restaurant,
+    hero: restaurantHero,
+  },
+  {
+    slug: 'pc',
+    path: '/demos/pc-parts',
+    brand: 'Piyesa PC',
+    type: 'PC parts store',
+    cardType: 'Tech store demo',
+    pitch: 'A PC components shop with a parts catalogue, a build planner that checks compatibility and wattage, and checkout.',
+    features: ['Spec filters', 'Build planner', 'Compatibility check', 'Wattage estimate', 'Cart + checkout'],
+    swatch: palettes.pc,
+    hero: pcHero,
   },
 ]
 
-/** One walk-through order for Previous / Next bars: Eagles → Shop → Booking → Coffee → Restaurant → Eagles. */
-export const projectSequence = [
-  { path: '/work/eagles-hotel', name: 'Eagle’s Hotel', type: 'Client project' },
-  ...demos.map((d) => ({ path: d.path, name: d.brand, type: d.cardType })),
+/** One walk-through order for Previous / Next bars: Eagles → Shop → Booking → Coffee → Restaurant → PC parts → Eagles. */
+export const projectSequence: { path: string; name: string; type: string; image: string }[] = [
+  { path: '/work/eagles-hotel', name: 'Eagle’s Hotel', type: 'Client project', image: caseStudies[0].cover },
+  ...demos.map((d) => ({ path: d.path, name: d.brand, type: d.cardType, image: d.hero })),
 ]
