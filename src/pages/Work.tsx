@@ -2,9 +2,10 @@ import { PageHeader } from '../components/PageHeader'
 import { ProjectCard } from '../components/ProjectCard'
 import { RevealGroup, RevealItem } from '../components/motion'
 import { Seo } from '../components/Seo'
-import { ArrowLink, Badge, Label, SectionTitle } from '../components/ui'
+import { ArrowLink, Badge, ButtonLink, Label, SectionTitle } from '../components/ui'
 import { profile } from '../content/profile'
 import { caseStudies, collegeProjects } from '../content/projects'
+import { serviceProcess, services } from '../content/services'
 
 export default function Work() {
   return (
@@ -28,13 +29,48 @@ export default function Work() {
             </RevealItem>
           ))}
           <RevealItem>
-            <div className="flex h-full flex-col justify-between gap-6 rounded-md border border-dashed border-line p-6">
+            <div className="flex h-full flex-col gap-5 rounded-md border border-dashed border-line p-6">
               <div>
                 <Label className="text-muted">Next project</Label>
                 <p className="display mt-3 text-[34px] leading-none text-ink">Could be yours</p>
                 <p className="mt-3 text-[15px] text-muted">I take on a small number of client projects at a time, so each one gets full attention.</p>
               </div>
-              <ArrowLink to="/contact">Talk about your project</ArrowLink>
+
+              <div>
+                <Label as="h3" className="text-ink">What I can build for you</Label>
+                <ul className="mt-2 space-y-1">
+                  {services.map((s) => (
+                    <li key={s.title} className="flex items-center gap-3 text-[15px] text-ink">
+                      <s.icon aria-hidden="true" className="shrink-0 text-blue-500" size={18} /> {s.title}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+
+              <div>
+                <Label as="h3" className="text-ink">How it works</Label>
+                <ol className="mt-2 flex flex-wrap items-center gap-x-2 gap-y-1 text-[15px] text-ink">
+                  {serviceProcess.map((p, i) => (
+                    <li key={p.step} className="flex items-center gap-2">
+                      <span className="font-bold text-orange-500 tabular-nums">{i + 1}</span>
+                      <span className="font-semibold">{p.step}</span>
+                      {i < serviceProcess.length - 1 && <span aria-hidden="true" className="text-muted">→</span>}
+                    </li>
+                  ))}
+                </ol>
+                <p className="mt-1 text-[14px] text-muted">You review a clickable design on your phone before any code is written.</p>
+              </div>
+
+              <p className="text-[14px] text-muted">Based in {profile.location}, working with clients anywhere online. {profile.responseTime}</p>
+
+              <div className="mt-auto flex flex-wrap gap-3">
+                <ButtonLink to="/contact" arrow>
+                  Start a project
+                </ButtonLink>
+                <ButtonLink to="/demos" variant="secondary">
+                  See demos
+                </ButtonLink>
+              </div>
             </div>
           </RevealItem>
         </RevealGroup>
