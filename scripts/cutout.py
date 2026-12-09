@@ -116,8 +116,11 @@ def cmd_models(args):
     os.makedirs(WORK, exist_ok=True)
     src = Image.open(SRC).convert('RGB')
     for model in args.models:
+        todo = [m for m in (False, True) if not os.path.exists(os.path.join(WORK, f'{model}{"-am" if m else ""}.png'))]
+        if not todo:
+            continue
         sess = new_session(model)
-        for matting in (False, True):
+        for matting in todo:
             kw = {}
             if matting:
                 kw = dict(alpha_matting=True, alpha_matting_foreground_threshold=args.fg,
