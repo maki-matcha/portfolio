@@ -8,6 +8,8 @@ import type { CSSProperties } from 'react'
 export type DemoPalette = {
   bg: string; surface: string; fg: string; muted: string; line: string
   primary: string; onPrimary: string; error: string; accent: string; link: string; font: string; radius: string
+  /** Tells the browser to draw native controls (select lists, checkboxes, scrollbars) light or dark. */
+  scheme?: 'light' | 'dark'
 }
 
 export const palettes = {
@@ -34,7 +36,7 @@ export const palettes = {
   pc: {
     bg: '#0E1116', surface: '#161B23', fg: '#EEF1F6', muted: '#A7B0BF', line: '#2A3240',
     primary: '#C6F432', onPrimary: '#0E1116', error: '#FF7A7A', accent: '#5CC8FF', link: '#C6F432',
-    font: `'Space Grotesk Variable', system-ui, sans-serif`, radius: '8px',
+    font: `'Space Grotesk Variable', system-ui, sans-serif`, radius: '8px', scheme: 'dark',
   },
 } satisfies Record<string, DemoPalette>
 
@@ -43,4 +45,5 @@ export const paletteVars = (p: DemoPalette) =>
     '--d-bg': p.bg, '--d-surface': p.surface, '--d-fg': p.fg, '--d-muted': p.muted, '--d-line': p.line,
     '--d-primary': p.primary, '--d-on-primary': p.onPrimary, '--d-error': p.error, '--d-accent': p.accent, '--d-link': p.link,
     '--d-font': p.font, '--d-radius': p.radius,
+    colorScheme: p.scheme ?? 'light',
   }) as CSSProperties

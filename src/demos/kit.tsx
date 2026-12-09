@@ -155,6 +155,7 @@ export function SelectField({ label, value, onChange, options, id }: { label: st
           color="var(--d-fg)"
           fontFamily="var(--d-font)"
           fontSize="16px"
+          css={{ '& option': { background: 'var(--d-surface)', color: 'var(--d-fg)' } }}
         >
           {options.map((o) => (
             <option key={o.value} value={o.value}>
