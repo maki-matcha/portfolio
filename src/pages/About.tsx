@@ -19,7 +19,6 @@ export default function About() {
           <Reveal>
             {/* TODO(maki): replace with a sharper, larger portrait (at least 1200px wide). */}
             <img src={portrait} alt={profile.fullName} width={720} height={721} className="h-auto w-full max-w-[420px] rounded-md border border-line" />
-            <p className="mt-3 font-script text-[44px] leading-none text-orange-700">{profile.signature}</p>
           </Reveal>
           <Reveal delay={0.08}>
             {profile.about.map((p) => (
