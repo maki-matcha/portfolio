@@ -1,5 +1,5 @@
 /** Unsplash photographer credits, shown in each demo's footer. Photos are under the Unsplash License. */
-export const credits: Record<'shop' | 'booking' | 'coffee' | 'restaurant' | 'pc', string[]> = {
+export const credits: Record<'shop' | 'booking' | 'coffee' | 'restaurant' | 'pc' | 'clinic', string[]> = {
   shop: [
     'Minh Pham', 'Eduardo Rodriguez', 'ZACHARY STAINES', 'Yana Hurska', 'Chloe Bolton', 'Khay Edwards',
     'Morgan Deese', 'Jonathan Borba', 'Carrie Beth Williams', 'Mathilde Langevin', 'Minan Bhat',
@@ -12,4 +12,5 @@ export const credits: Record<'shop' | 'booking' | 'coffee' | 'restaurant' | 'pc'
     'Aider Barrios', 'James Tilden', 'Đào Hiếu', 'Brian Kostiuk', 'Roman Spiridonov', 'Andrey Matveev', 'Jonathan Borba',
     'Liam Briese', 'Subhra Jyoti Paul', 'Devan Morgan', 'Nathan Anderson', 'Julien Doclot', 'Far Chinberdiev', 'Faz Islam',
   ],
+  clinic: ['Accuray', 'Navy Medicine', 'Umanoide', 'Elen Sher', 'National Cancer Institute', 'Malcolm Choong', 'Vitaly Gariev'],
 }

@@ -5,9 +5,10 @@ import bookingHero from '../assets/demos/booking/hero.webp'
 import coffeeHero from '../assets/demos/coffee/hero.webp'
 import restaurantHero from '../assets/demos/restaurant/hero.webp'
 import pcHero from '../assets/demos/pc/hero.webp'
+import clinicHero from '../assets/demos/clinic/hero.webp'
 
 export type DemoMeta = {
-  slug: 'shop' | 'booking' | 'coffee' | 'restaurant' | 'pc'
+  slug: 'shop' | 'booking' | 'coffee' | 'restaurant' | 'pc' | 'clinic'
   path: string
   brand: string
   type: string
@@ -77,9 +78,20 @@ export const demos: DemoMeta[] = [
     swatch: palettes.pc,
     hero: pcHero,
   },
+  {
+    slug: 'clinic',
+    path: '/demos/radiology',
+    brand: 'Clinic ni Yela',
+    type: 'Radiology clinic',
+    cardType: 'Clinic website demo',
+    pitch: 'A diagnostic imaging clinic with exam prep guides, appointment requests with a referral, and an online results check.',
+    features: ['Exam guide + prep', 'Appointment request', 'Referral upload', 'Results lookup', 'Radiologist team'],
+    swatch: palettes.clinic,
+    hero: clinicHero,
+  },
 ]
 
-/** One walk-through order for Previous / Next bars: Eagles → Shop → Booking → Coffee → Restaurant → PC parts → Eagles. */
+/** One walk-through order for Previous / Next bars: Eagles → Shop → Booking → Coffee → Restaurant → PC parts → Clinic → Eagles. */
 export const projectSequence: { path: string; name: string; type: string; image: string }[] = [
   { path: '/work/eagles-hotel', name: 'Eagle’s Hotel', type: 'Client project', image: caseStudies[0].cover },
   ...demos.map((d) => ({ path: d.path, name: d.brand, type: d.cardType, image: d.hero })),

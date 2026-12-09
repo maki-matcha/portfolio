@@ -5,7 +5,7 @@ import { ArrowLink } from './ui'
 
 type Item = (typeof projectSequence)[number]
 
-/** Walks Eagles → Shop → Booking → Coffee → Restaurant → PC parts → back to Eagles. */
+/** Walks Eagles → Shop → Booking → Coffee → Restaurant → PC parts → Clinic → back to Eagles. */
 export function PrevNextBar({ current, back, flushBottom = false }: { current: string; back: { to: string; label: string }; flushBottom?: boolean }) {
   const i = projectSequence.findIndex((p) => p.path === current)
   const n = projectSequence.length

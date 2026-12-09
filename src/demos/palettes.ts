@@ -38,6 +38,11 @@ export const palettes = {
     primary: '#C6F432', onPrimary: '#0E1116', error: '#FF7A7A', accent: '#5CC8FF', link: '#C6F432',
     font: `'Space Grotesk Variable', system-ui, sans-serif`, radius: '8px', scheme: 'dark',
   },
+  clinic: {
+    bg: '#F3F8F8', surface: '#FFFFFF', fg: '#0F2A33', muted: '#4A6670', line: '#D2E2E5',
+    primary: '#0B6E74', onPrimary: '#FFFFFF', error: '#B3261E', accent: '#E8935A', link: '#0B6E74',
+    font: `'Plus Jakarta Sans Variable', system-ui, sans-serif`, radius: '12px',
+  },
 } satisfies Record<string, DemoPalette>
 
 export const paletteVars = (p: DemoPalette) =>
