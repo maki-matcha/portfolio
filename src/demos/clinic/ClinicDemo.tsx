@@ -7,7 +7,7 @@ import reading from '../../assets/demos/clinic/reading.webp'
 import resultsPhoto from '../../assets/demos/clinic/results.webp'
 import reception from '../../assets/demos/clinic/reception.webp'
 import { DemoShell, makeCode, peso } from '../DemoShell'
-import { ChoiceGroup, DemoDialog, DemoHeading, DemoHero, DemoNav, DemoSection, SelectField, TextField } from '../kit'
+import { ChoiceGroup, DemoDialog, DemoHeading, DemoNav, DemoSection, SelectField, TextField } from '../kit'
 import { palettes } from '../palettes'
 import { demoResults, exams, faqs, hours, team, type Exam } from './data'
 
@@ -98,33 +98,68 @@ export default function ClinicDemo() {
         }
       />
 
-      <DemoHero image={hero} alt="Imaging scanner in a bright, clean room" eyebrow="Diagnostic imaging · Roxas City" title="Clear images. Careful readings." text="X-ray, ultrasound, CT, MRI and mammography, read by board-certified radiologists. Most results ready the same day.">
-        <Button asChild variant="demoPrimary" size="lg">
-          <a href="#book">Request an appointment</a>
-        </Button>
-        <Button asChild variant="demoSecondary" size="lg" bg="transparent" color="white" borderColor="white">
-          <a href="#results">Check my results</a>
-        </Button>
-      </DemoHero>
-
-      {/* Trust strip */}
-      <div className="border-b" style={{ borderColor: 'var(--d-line)', background: 'var(--d-surface)' }}>
-        <ul className="wrap grid grid-cols-1 gap-3 py-5 text-[15px] sm:grid-cols-2 lg:grid-cols-4">
+      <section aria-labelledby="hero-h" style={{ background: 'linear-gradient(180deg, color-mix(in srgb, var(--d-primary) 8%, var(--d-bg)) 0%, var(--d-bg) 100%)' }}>
+        <div className="wrap grid grid-cols-1 gap-10 pt-12 md:pt-16 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:items-center lg:gap-14">
+          <div>
+            <p className="text-[13px] font-semibold tracking-[0.18em] uppercase" style={{ color: 'var(--d-primary)' }}>Diagnostic imaging · Roxas City</p>
+            <h1 id="hero-h" className="mt-3 text-[clamp(38px,5.5vw,64px)] leading-[1.04] font-bold">Clear images. Careful readings.</h1>
+            <p className="mt-4 max-w-[46ch] text-[17px]" style={{ color: 'var(--d-muted)' }}>X-ray, ultrasound, CT, MRI and mammography, read by board-certified radiologists. Most results ready the same day.</p>
+            <div className="mt-7 flex flex-wrap gap-3">
+              <Button asChild variant="demoPrimary" size="lg">
+                <a href="#book">Request an appointment</a>
+              </Button>
+              <Button asChild variant="demoSecondary" size="lg">
+                <a href="#results">Check my results</a>
+              </Button>
+            </div>
+            <ul className="mt-7 grid grid-cols-1 gap-2 text-[15px] sm:grid-cols-2">
+              {[
+                [LuStethoscope, 'Board-certified radiologists'],
+                [LuShieldCheck, 'Most HMOs accepted'],
+              ].map(([Icon, t]) => {
+                const I = Icon as typeof LuClock
+                return (
+                  <li key={t as string} className="flex items-center gap-2">
+                    <I aria-hidden="true" style={{ color: 'var(--d-primary)' }} /> {t as string}
+                  </li>
+                )
+              })}
+            </ul>
+          </div>
+          <div className="relative pb-6 lg:pb-0">
+            <img src={hero} alt="Imaging scanner in a bright, clean room" fetchPriority="high" className="aspect-[4/3] w-full object-cover" style={{ borderRadius: 'calc(var(--d-radius) * 2)' }} />
+            <div className="absolute bottom-0 left-4 flex items-center gap-3 border p-4 lg:-bottom-6 lg:-left-8" style={{ background: 'var(--d-surface)', borderColor: 'var(--d-line)', borderRadius: 'var(--d-radius)' }}>
+              <span className="inline-flex size-11 items-center justify-center rounded-full" style={{ background: 'color-mix(in srgb, var(--d-primary) 12%, var(--d-surface))', color: 'var(--d-primary)' }}>
+                <LuClock aria-hidden="true" size={20} />
+              </span>
+              <span>
+                <span className="block font-bold">Walk-in X-rays</span>
+                <span className="block text-[14px]" style={{ color: 'var(--d-muted)' }}>Mon–Sat from 7:00 AM</span>
+              </span>
+            </div>
+          </div>
+        </div>
+        <ul className="wrap grid grid-cols-1 gap-4 py-12 sm:grid-cols-3 md:py-16">
           {[
-            [LuStethoscope, 'Board-certified radiologists'],
-            [LuShieldCheck, 'Most HMOs accepted'],
-            [LuFileCheck, 'Results online, by code'],
-            [LuClock, 'Open Saturdays'],
-          ].map(([Icon, t]) => {
+            ['#exams', LuStethoscope, 'Find your exam', 'Prices, timing and how to prepare'],
+            ['#book', LuCalendarCheck, 'Book a slot', 'Send a request with your referral'],
+            ['#results', LuFileSearch, 'Get your results', 'Check online with your code'],
+          ].map(([href, Icon, t, d]) => {
             const I = Icon as typeof LuClock
             return (
-              <li key={t as string} className="flex items-center gap-3">
-                <I aria-hidden="true" style={{ color: 'var(--d-primary)' }} /> {t as string}
+              <li key={t as string}>
+                <a href={href as string} className="flex h-full items-start gap-4 border p-5 transition hover:-translate-y-0.5" style={{ background: 'var(--d-surface)', borderColor: 'var(--d-line)', borderRadius: 'var(--d-radius)' }}>
+                  <I aria-hidden="true" size={24} className="mt-0.5 shrink-0" style={{ color: 'var(--d-primary)' }} />
+                  <span>
+                    <span className="block text-[17px] font-bold">{t as string}</span>
+                    <span className="block text-[14px]" style={{ color: 'var(--d-muted)' }}>{d as string}</span>
+                  </span>
+                </a>
               </li>
             )
           })}
         </ul>
-      </div>
+      </section>
 
       {/* Exams */}
       <DemoSection id="exams">

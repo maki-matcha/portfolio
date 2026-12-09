@@ -17,7 +17,7 @@ import tapsilog from '../../assets/demos/restaurant/tapsilog.webp'
 import calamansi from '../../assets/demos/restaurant/calamansi.webp'
 import sago from '../../assets/demos/restaurant/sago.webp'
 import { DemoShell, makeCode, peso } from '../DemoShell'
-import { ChoiceGroup, DemoDialog, DemoHeading, DemoHero, DemoNav, DemoSection, QtyStepper, TextField } from '../kit'
+import { ChoiceGroup, DemoDialog, DemoHeading, DemoNav, DemoSection, QtyStepper, TextField } from '../kit'
 import { palettes } from '../palettes'
 
 type Dish = { id: string; name: string; text: string; price: number; image?: string; alt?: string; serves?: string; tag?: string }
@@ -183,14 +183,35 @@ export default function RestaurantDemo() {
         }
       />
 
-      <DemoHero image={hero} alt="Grilled fish, rice, salted eggs and vegetables on banana leaves" eyebrow="Filipino home cooking · Pasig City" title="Luto ni Lola, delivered warm." text="The ulam you grew up with, cooked the slow way every morning. Order for pickup or delivery.">
-        <Button asChild variant="demoPrimary" size="lg" bg="var(--d-accent)" color="var(--d-fg)" borderColor="var(--d-accent)">
-          <a href="#menu">Order now</a>
-        </Button>
-        <Button asChild variant="demoSecondary" size="lg" bg="transparent" color="white" borderColor="white">
-          <a href="#about">Our story</a>
-        </Button>
-      </DemoHero>
+      <section className="relative isolate overflow-hidden" aria-labelledby="hero-h" style={{ background: 'var(--d-primary)', color: 'var(--d-on-primary)' }}>
+        <div className="relative lg:absolute lg:inset-y-0 lg:right-0 lg:w-[54%]">
+          <img src={hero} alt="Grilled fish, rice, salted eggs and vegetables on banana leaves" fetchPriority="high" className="h-64 w-full object-cover sm:h-80 lg:h-full lg:[clip-path:polygon(16%_0,100%_0,100%_100%,0_100%)]" />
+          <p className="absolute right-5 bottom-5 flex size-28 rotate-[-8deg] flex-col items-center justify-center rounded-full text-center text-[13px] leading-tight font-bold md:size-32 lg:right-10 lg:bottom-10" style={{ background: 'var(--d-accent)', color: 'var(--d-fg)' }}>
+            <span className="text-[22px] leading-none md:text-[26px]">10 AM</span>
+            <span className="mt-1">fresh daily
+              <br />until sold out</span>
+          </p>
+        </div>
+        <div className="wrap py-12 md:py-16 lg:flex lg:min-h-[600px] lg:items-center">
+          <div className="lg:max-w-[44%]">
+            <p className="text-[13px] font-semibold tracking-[0.18em] uppercase" style={{ color: 'var(--d-accent)' }}>Filipino home cooking · Pasig City</p>
+            <h1 id="hero-h" className="mt-3 text-[clamp(40px,6.5vw,76px)] leading-[1] font-bold">Luto ni Lola, delivered warm.</h1>
+            <p className="mt-4 max-w-[40ch] text-[17px] md:text-[18px]" style={{ opacity: 0.92 }}>The ulam you grew up with, cooked the slow way every morning. Order for pickup or delivery.</p>
+            <div className="mt-7 flex flex-wrap gap-3">
+              <Button asChild variant="demoPrimary" size="lg" bg="var(--d-accent)" color="var(--d-fg)" borderColor="var(--d-accent)">
+                <a href="#menu">Order now</a>
+              </Button>
+              <Button asChild variant="demoSecondary" size="lg" bg="transparent" color="white" borderColor="white">
+                <a href="#about">Our story</a>
+              </Button>
+            </div>
+            <ul className="mt-8 flex flex-wrap gap-x-6 gap-y-2 text-[15px]" style={{ opacity: 0.92 }}>
+              <li className="flex items-center gap-2"><LuBike aria-hidden="true" /> Delivery in 35–50 min</li>
+              <li className="flex items-center gap-2"><LuStore aria-hidden="true" /> Pickup in 20 min</li>
+            </ul>
+          </div>
+        </div>
+      </section>
 
       <DemoSection id="menu">
         <DemoHeading eyebrow="Menu" title="Today’s kusina" text="Every ulam comes with garlic rice. Cooked fresh daily from 10 AM until sold out." />

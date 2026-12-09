@@ -5,7 +5,7 @@ import { LuShoppingBag, LuTrash2, LuTruck, LuLeaf, LuHandHeart, LuCircleCheck } 
 import hero from '../../assets/demos/shop/hero.webp'
 import weaving from '../../assets/demos/shop/weaving.webp'
 import { DemoShell, makeCode, peso } from '../DemoShell'
-import { ChoiceGroup, DemoDialog, DemoDrawer, DemoHeading, DemoHero, DemoNav, DemoSection, FilterChip, QtyStepper, SelectField, TextField } from '../kit'
+import { ChoiceGroup, DemoDialog, DemoDrawer, DemoHeading, DemoNav, DemoSection, FilterChip, QtyStepper, SelectField, TextField } from '../kit'
 import { palettes } from '../palettes'
 import { categories, FREE_SHIPPING_OVER, priceBands, products, SHIPPING_FLAT, sortProducts, type Product, type SortKey } from './data'
 
@@ -96,14 +96,38 @@ export default function ShopDemo() {
         }
       />
 
-      <DemoHero image={hero} alt="A calm living room with a sofa and woven textures" eyebrow="Handwoven in the Philippines" title="Made by hand, made to last." text="Baskets, textiles and clay from Filipino makers — chosen for homes that like things simple and warm.">
-        <Button asChild variant="demoPrimary" size="lg" bg="white" color="var(--d-fg)" borderColor="white">
-          <a href="#shop">Shop the collection</a>
-        </Button>
-        <Button asChild variant="demoSecondary" size="lg" bg="transparent" color="white" borderColor="white">
-          <a href="#story">Meet the makers</a>
-        </Button>
-      </DemoHero>
+      <section aria-labelledby="hero-h">
+        <div className="wrap pt-12 md:pt-20">
+          <div className="grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,1.35fr)_minmax(0,1fr)] lg:items-end lg:gap-12">
+            <div>
+              <p className="text-[13px] font-semibold tracking-[0.18em] uppercase" style={{ color: 'var(--d-accent)' }}>Handwoven in the Philippines</p>
+              <h1 id="hero-h" className="mt-3 text-[clamp(44px,8vw,100px)] leading-[0.96] font-bold">
+                Made by hand,
+                <br />
+                <em className="font-normal">made to last.</em>
+              </h1>
+            </div>
+            <div className="lg:pb-3">
+              <p className="max-w-[42ch] text-[17px]" style={{ color: 'var(--d-muted)' }}>Baskets, textiles and clay from Filipino makers — chosen for homes that like things simple and warm.</p>
+              <div className="mt-6 flex flex-wrap gap-3">
+                <Button asChild variant="demoPrimary" size="lg">
+                  <a href="#shop">Shop the collection</a>
+                </Button>
+                <Button asChild variant="demoSecondary" size="lg">
+                  <a href="#story">Meet the makers</a>
+                </Button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <figure className="wrap mt-10 pb-12 md:mt-14 md:pb-16">
+          <img src={hero} alt="A calm living room with a sofa and woven textures" fetchPriority="high" className="aspect-[4/3] w-full object-cover sm:aspect-[16/9] lg:aspect-[21/9]" style={{ borderRadius: 'var(--d-radius)' }} />
+          <figcaption className="mt-3 flex flex-wrap justify-between gap-x-6 gap-y-1 text-[14px]" style={{ color: 'var(--d-muted)' }}>
+            <span>The living room edit — abaca, rattan and cotton</span>
+            <span>Woven in Bohol · Clay from Ilocos</span>
+          </figcaption>
+        </figure>
+      </section>
 
       {/* Value strip */}
       <div className="border-b" style={{ borderColor: 'var(--d-line)', background: 'var(--d-surface)' }}>

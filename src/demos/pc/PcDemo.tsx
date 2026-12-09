@@ -5,7 +5,7 @@ import { LuCircleAlert, LuCircleCheck, LuCpu, LuPackageCheck, LuShieldCheck, LuS
 import hero from '../../assets/demos/pc/hero.webp'
 import buildPhoto from '../../assets/demos/pc/build.webp'
 import { DemoShell, makeCode, peso } from '../DemoShell'
-import { ChoiceGroup, DemoDrawer, DemoHeading, DemoHero, DemoNav, DemoSection, FilterChip, QtyStepper, SelectField, TextField } from '../kit'
+import { ChoiceGroup, DemoDrawer, DemoHeading, DemoNav, DemoSection, FilterChip, QtyStepper, SelectField, TextField } from '../kit'
 import { palettes } from '../palettes'
 import { FREE_ASSEMBLY_OVER, parts, presets, SHIPPING, shelves, slots, sortParts, type Category } from './data'
 
@@ -122,14 +122,48 @@ export default function PcDemo() {
         }
       />
 
-      <DemoHero image={hero} alt="Gaming PC with RGB lighting next to a monitor" eyebrow="PC parts · Gilmore, Quezon City" title="Parts in stock. Builds that boot." text="Graphics cards, processors and everything in between — tested before they leave the shop, with free assembly on builds over ₱50,000.">
-        <Button asChild variant="demoPrimary" size="lg">
-          <a href="#builder">Plan a build</a>
-        </Button>
-        <Button asChild variant="demoSecondary" size="lg" bg="transparent" color="white" borderColor="white">
-          <a href="#parts">Shop parts</a>
-        </Button>
-      </DemoHero>
+      <section aria-labelledby="hero-h" className="border-b" style={{ borderColor: 'var(--d-line)', background: 'radial-gradient(ellipse at 85% 15%, color-mix(in srgb, var(--d-accent) 20%, transparent) 0%, transparent 55%), radial-gradient(ellipse at 10% 100%, color-mix(in srgb, var(--d-primary) 12%, transparent) 0%, transparent 50%), var(--d-bg)' }}>
+        <div className="wrap grid grid-cols-1 gap-10 py-12 md:py-20 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)] lg:items-center lg:gap-14">
+          <div>
+            <p className="inline-flex items-center gap-2 border px-3 py-1.5 text-[13px] font-semibold" style={{ borderColor: 'var(--d-line)', borderRadius: 'var(--d-radius)' }}>
+              <span aria-hidden="true" className="size-2 rounded-full" style={{ background: 'var(--d-primary)' }} /> In stock · Gilmore, Quezon City
+            </p>
+            <h1 id="hero-h" className="mt-5 text-[clamp(40px,6vw,72px)] leading-[1] font-bold">
+              Parts in stock.
+              <br />
+              <span style={{ color: 'var(--d-primary)' }}>Builds that boot.</span>
+            </h1>
+            <p className="mt-4 max-w-[46ch] text-[17px]" style={{ color: 'var(--d-muted)' }}>Graphics cards, processors and everything in between — tested before they leave the shop.</p>
+            <div className="mt-7 flex flex-wrap gap-3">
+              <Button asChild variant="demoPrimary" size="lg">
+                <a href="#builder">Plan a build</a>
+              </Button>
+              <Button asChild variant="demoSecondary" size="lg">
+                <a href="#parts">Shop parts</a>
+              </Button>
+            </div>
+            <dl className="mt-10 grid grid-cols-3 gap-4 border-t pt-6" style={{ borderColor: 'var(--d-line)' }}>
+              {[
+                [String(parts.length), 'Parts on the shelf'],
+                ['Free', `Assembly over ${peso(FREE_ASSEMBLY_OVER)}`],
+                ['100%', 'Tested before shipping'],
+              ].map(([v, l]) => (
+                <div key={l}>
+                  <dt className="sr-only">{l}</dt>
+                  <dd className="text-[26px] leading-none font-bold tabular-nums md:text-[32px]">{v}</dd>
+                  <dd className="mt-1 text-[13px]" style={{ color: 'var(--d-muted)' }}>{l}</dd>
+                </div>
+              ))}
+            </dl>
+          </div>
+          <figure className="relative">
+            <img src={hero} alt="Gaming PC with RGB lighting next to a monitor" fetchPriority="high" className="aspect-[4/3] w-full border object-cover" style={{ borderColor: 'var(--d-line)', borderRadius: 'var(--d-radius)' }} />
+            <figcaption className="absolute bottom-3 left-3 flex items-center gap-2 border px-3 py-2 text-[13px] font-semibold" style={{ background: 'color-mix(in srgb, var(--d-bg) 88%, transparent)', borderColor: 'var(--d-line)', borderRadius: 'var(--d-radius)' }}>
+              <LuCpu aria-hidden="true" style={{ color: 'var(--d-accent)' }} /> {presets[0].label} — try it in the planner
+            </figcaption>
+          </figure>
+        </div>
+      </section>
 
       {/* Value strip */}
       <div className="border-b" style={{ borderColor: 'var(--d-line)', background: 'var(--d-surface)' }}>

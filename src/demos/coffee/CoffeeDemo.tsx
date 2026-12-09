@@ -9,7 +9,7 @@ import heartLatte from '../../assets/demos/coffee/heart-latte.webp'
 import iced from '../../assets/demos/coffee/iced.webp'
 import croissants from '../../assets/demos/coffee/croissants.webp'
 import { DemoShell, makeCode, peso } from '../DemoShell'
-import { ChoiceGroup, DemoDialog, DemoHeading, DemoHero, DemoNav, DemoSection, QtyStepper, TextField } from '../kit'
+import { ChoiceGroup, DemoDialog, DemoHeading, DemoNav, DemoSection, QtyStepper, TextField } from '../kit'
 import { palettes } from '../palettes'
 
 type Item = { id: string; name: string; text: string; price: number; tag?: string }
@@ -65,6 +65,10 @@ const hours = [
   ['Saturday', '8:00 AM – 9:00 PM'],
   ['Sunday', '8:00 AM – 6:00 PM'],
 ]
+const todayHours = (() => {
+  const d = new Date().getDay()
+  return hours[d === 0 ? 2 : d === 6 ? 1 : 0][1].replace(/:00/g, '')
+})()
 
 export default function CoffeeDemo() {
   const pal = palettes.coffee
@@ -119,14 +123,30 @@ export default function CoffeeDemo() {
         }
       />
 
-      <DemoHero image={hero} alt="Espresso machine and grinder under a chalkboard menu" eyebrow="Local beans · Baguio City" title="Coffee from the farms up the road." text="We roast Benguet and Batangas beans in small batches and pour them for you, seven days a week.">
-        <Button asChild variant="demoPrimary" size="lg">
-          <a href="#menu">Order for pickup</a>
-        </Button>
-        <Button asChild variant="demoSecondary" size="lg" bg="transparent" color="white" borderColor="white">
-          <a href="#visit">Find us</a>
-        </Button>
-      </DemoHero>
+      <section className="relative isolate overflow-hidden text-white" aria-labelledby="hero-h">
+        <img src={hero} alt="Espresso machine and grinder under a chalkboard menu" fetchPriority="high" className="absolute inset-0 -z-10 size-full object-cover" />
+        <div aria-hidden="true" className="absolute inset-0 -z-10" style={{ background: 'linear-gradient(0deg, rgba(20,12,6,.86) 0%, rgba(20,12,6,.6) 40%, rgba(20,12,6,.3) 75%, rgba(20,12,6,.3) 100%)' }} />
+        <div className="wrap flex min-h-[580px] flex-col justify-between gap-16 py-8 md:min-h-[700px] md:py-10" style={{ textShadow: '0 1px 12px rgba(0,0,0,.45)' }}>
+          <p className="self-start rounded-full px-4 py-2 text-[14px] font-semibold" style={{ background: 'rgba(255,255,255,.14)', textShadow: 'none', backdropFilter: 'blur(6px)' }}>
+            <LuClock aria-hidden="true" className="mr-2 inline" /> Open today · {todayHours}
+          </p>
+          <div>
+            <p className="text-[13px] font-semibold tracking-[0.18em] uppercase">Local beans · Baguio City</p>
+            <h1 id="hero-h" className="mt-3 max-w-[13ch] text-[clamp(48px,9.5vw,120px)] leading-[0.92] font-bold">Coffee from the farms up the road.</h1>
+            <div className="mt-8 grid grid-cols-1 gap-6 border-t pt-6 md:grid-cols-[minmax(0,1fr)_auto] md:items-end" style={{ borderColor: 'rgba(255,255,255,.35)' }}>
+              <p className="max-w-[46ch] text-[17px] md:text-[18px]">We roast Benguet and Batangas beans in small batches and pour them for you, seven days a week.</p>
+              <div className="flex flex-wrap gap-3" style={{ textShadow: 'none' }}>
+                <Button asChild variant="demoPrimary" size="lg">
+                  <a href="#menu">Order for pickup</a>
+                </Button>
+                <Button asChild variant="demoSecondary" size="lg" bg="transparent" color="white" borderColor="white">
+                  <a href="#visit">Find us</a>
+                </Button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
 
       {/* Menu */}
       <DemoSection id="menu">

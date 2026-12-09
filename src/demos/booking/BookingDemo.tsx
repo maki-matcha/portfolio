@@ -4,7 +4,7 @@ import { useMemo, useState, type ChangeEvent } from 'react'
 import { LuCalendarCheck, LuClock, LuScissors, LuSparkles, LuUser } from 'react-icons/lu'
 import hero from '../../assets/demos/booking/hero.webp'
 import { DemoShell, makeCode, peso } from '../DemoShell'
-import { DemoHeading, DemoHero, DemoNav, DemoSection, FilterChip, TextField } from '../kit'
+import { DemoHeading, DemoNav, DemoSection, FilterChip, TextField } from '../kit'
 import { Calendar } from './Calendar'
 import { CLOSE, CLOSED_WEEKDAY, dateKey, isTaken, OPEN, services, staff, toLabel, type Area } from './data'
 
@@ -100,14 +100,29 @@ export default function BookingDemo() {
         }
       />
 
-      <DemoHero image={hero} alt="A bright salon with arched mirrors and styling chairs" eyebrow="Salon & spa · Iloilo City" title="Slow down. We’ll take it from here." text="Cuts, colour, hilot and nails by a small team who remember how you like it.">
-        <Button asChild variant="demoPrimary" size="lg" bg="white" color="var(--d-primary)" borderColor="white">
-          <a href="#book">Book an appointment</a>
-        </Button>
-        <Button asChild variant="demoSecondary" size="lg" bg="transparent" color="white" borderColor="white">
-          <a href="#services">See services</a>
-        </Button>
-      </DemoHero>
+      <section className="relative isolate overflow-hidden" aria-labelledby="hero-h">
+        <img src={hero} alt="A bright salon with arched mirrors and styling chairs" fetchPriority="high" className="absolute inset-0 -z-10 size-full object-cover" />
+        <div aria-hidden="true" className="absolute inset-0 -z-10" style={{ background: 'rgba(44,30,40,.32)' }} />
+        <div className="wrap flex min-h-[540px] items-center justify-center py-14 md:min-h-[640px] md:py-20">
+          <div className="w-full max-w-[580px] border px-6 py-10 text-center md:px-12 md:py-12" style={{ background: 'var(--d-surface)', borderColor: 'var(--d-line)', borderRadius: '24px' }}>
+            <LuSparkles aria-hidden="true" size={26} className="mx-auto" style={{ color: 'var(--d-accent)' }} />
+            <p className="mt-3 text-[13px] font-semibold tracking-[0.18em] uppercase" style={{ color: 'var(--d-primary)' }}>Salon &amp; spa · Iloilo City</p>
+            <h1 id="hero-h" className="mt-3 text-[clamp(34px,5vw,54px)] leading-[1.05] font-bold">Slow down. We’ll take it from here.</h1>
+            <p className="mx-auto mt-4 max-w-[40ch] text-[17px]" style={{ color: 'var(--d-muted)' }}>Cuts, colour, hilot and nails by a small team who remember how you like it.</p>
+            <div className="mt-7 flex flex-wrap justify-center gap-3">
+              <Button asChild variant="demoPrimary" size="lg">
+                <a href="#book">Book an appointment</a>
+              </Button>
+              <Button asChild variant="demoSecondary" size="lg">
+                <a href="#services">See services</a>
+              </Button>
+            </div>
+            <p className="mt-6 flex items-center justify-center gap-2 border-t pt-5 text-[14px]" style={{ color: 'var(--d-muted)', borderColor: 'var(--d-line)' }}>
+              <LuClock aria-hidden="true" /> Tue–Sun, 10 AM – 7 PM · Closed Mondays
+            </p>
+          </div>
+        </div>
+      </section>
 
       {/* Booking flow */}
       <DemoSection id="book">
