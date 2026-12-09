@@ -26,3 +26,6 @@ yarn-error.log*
 /dist
 .tools/
 *.tsbuildinfo
+
+# Original, unedited photos stay on this machine only (scripts/cutout.py reads them)
+src/assets/original/
