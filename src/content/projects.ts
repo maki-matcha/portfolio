@@ -1,4 +1,5 @@
 import eaglesCover from '../assets/work/eagles/1-cover.webp'
+import eaglesHome from '../assets/work/eagles/0-home.webp'
 import eaglesFeatures from '../assets/work/eagles/2-features.webp'
 import eaglesRooms from '../assets/work/eagles/3-rooms.webp'
 import eaglesGallery from '../assets/work/eagles/4-gallery-and-halls.webp'
@@ -40,7 +41,7 @@ export const caseStudies: CaseStudy[] = [
     summary:
       'A direct-booking website and front-desk system for a hotel in San Jose de Buenavista, Antique — from first requirements to a live site.',
     cover: eaglesCover,
-    thumb: eaglesRooms,
+    thumb: eaglesHome,
     liveUrl: 'https://eagleshotelantique.com',
     overview: {
       client: 'Eagle’s Hotel, San Jose de Buenavista, Antique',

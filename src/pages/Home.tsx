@@ -31,7 +31,7 @@ export default function Home() {
         </SectionTitle>
         <RevealGroup className="mt-8 grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
           <RevealItem>
-            <ProjectCard to={eagles.path} n={1} name={eagles.name} type={eagles.type} badge="Client project" featured image={eagles.thumb} alt="Eagle’s Hotel room selection page" />
+            <ProjectCard to={eagles.path} n={1} name={eagles.name} type={eagles.type} badge="Client project" featured image={eagles.thumb} alt="Eagle’s Hotel home page" />
           </RevealItem>
           {featuredDemos.map((d, i) => (
             <RevealItem key={d.slug}>
@@ -108,7 +108,7 @@ export default function Home() {
             </div>
           </Reveal>
           <Reveal delay={0.1}>
-            <LaptopMockup src={eagles.thumb} alt="Eagle’s Hotel booking page: choose your room" />
+            <LaptopMockup src={eagles.thumb} alt="Eagle’s Hotel home page" />
           </Reveal>
         </div>
       </section>
