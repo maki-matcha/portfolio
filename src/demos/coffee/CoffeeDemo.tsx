@@ -157,7 +157,7 @@ export default function CoffeeDemo() {
           {menu.map((m) => (
             <Tabs.Content key={m.value} value={m.value} pt="6">
               <div className="grid grid-cols-1 gap-8 md:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)]">
-                <img src={m.image} alt={m.alt} loading="lazy" className="aspect-[4/5] w-full object-cover md:sticky md:top-36" style={{ borderRadius: 'var(--d-radius)' }} />
+                <img src={m.image} alt={m.alt} loading="lazy" className="aspect-[4/5] w-full object-cover md:sticky md:top-[calc(var(--demo-nav-h,64px)+24px)] md:transition-[top] md:duration-300" style={{ borderRadius: 'var(--d-radius)' }} />
                 <ul className="divide-y" style={{ borderColor: 'var(--d-line)' }}>
                   {m.items.map((i) => (
                     <li key={i.id} className="flex items-start justify-between gap-4 py-4" style={{ borderColor: 'var(--d-line)' }}>

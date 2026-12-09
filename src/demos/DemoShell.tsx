@@ -22,7 +22,7 @@ export function DemoShell({ slug, children, getList }: { slug: DemoMeta['slug'];
       <Seo title={`${demo.brand} — ${demo.type} demo`} description={`${demo.pitch} A demo site by ${profile.fullName}.`} image={demo.hero} path={demo.path} />
 
       {/* Portfolio bar */}
-      <div className="sticky top-0 z-50 bg-ink text-ivory" style={{ fontFamily: 'var(--chakra-fonts-body)' }}>
+      <div className="relative z-50 bg-ink text-ivory" style={{ fontFamily: 'var(--chakra-fonts-body)' }}>
         <div className="wrap flex h-11 items-center justify-between gap-x-4 text-[14px]">
           <span className="inline-flex min-w-0 items-center gap-2 whitespace-nowrap">
             <Sparkle size={12} /> Demo by <strong className="font-semibold"><span className="sm:hidden">{profile.firstName}</span><span className="hidden sm:inline">{profile.fullName}</span></strong>

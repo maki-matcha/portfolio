@@ -143,7 +143,7 @@ export default function BookingDemo() {
               </ol>
 
               {/* 1 Service */}
-              <fieldset id="services" className="scroll-mt-36">
+              <fieldset id="services" className="scroll-mt-24">
                 <legend className="text-[20px] font-semibold">1. Choose a service</legend>
                 <div role="group" aria-label="Filter services" className="mt-3 flex flex-wrap gap-2">
                   {(['All', 'Hair', 'Spa', 'Nails'] as const).map((a) => (
@@ -263,7 +263,7 @@ export default function BookingDemo() {
             </div>
 
             {/* Summary */}
-            <aside aria-label="Booking summary" className="lg:sticky lg:top-36 lg:self-start">
+            <aside aria-label="Booking summary" className="lg:sticky lg:top-[calc(var(--demo-nav-h,64px)+24px)] lg:self-start lg:transition-[top] lg:duration-300">
               <div className="border p-5" style={card(false)}>
                 <h3 className="text-[18px] font-semibold">Your booking</h3>
                 {service ? (

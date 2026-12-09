@@ -248,7 +248,7 @@ export default function PcDemo() {
             ))}
           </div>
 
-          <aside aria-label="Build summary" className="border p-5 lg:sticky lg:top-32 lg:self-start" style={{ ...cardStyle, background: 'var(--d-bg)' }}>
+          <aside aria-label="Build summary" className="border p-5 lg:sticky lg:top-[calc(var(--demo-nav-h,64px)+24px)] lg:self-start lg:transition-[top] lg:duration-300" style={{ ...cardStyle, background: 'var(--d-bg)' }}>
             <h3 className="text-[20px] font-bold">Your build</h3>
             <div className="mt-4">
               <div className="flex items-baseline justify-between text-[15px]">

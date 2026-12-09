@@ -1,5 +1,5 @@
 import { CloseButton, Dialog, Drawer, Field, Input, NativeSelect, Portal, Textarea, type InputProps } from '@chakra-ui/react'
-import type { CSSProperties, ReactNode } from 'react'
+import { useEffect, useState, type CSSProperties, type ReactNode } from 'react'
 import { LuMinus, LuPlus } from 'react-icons/lu'
 import { paletteVars, type DemoPalette } from './palettes'
 
@@ -30,9 +30,49 @@ export function DemoHero({ image, alt, eyebrow, title, text, children, align = '
 }
 
 /** Demo site top nav (sits under the portfolio bar). */
+/**
+ * Hides the demo nav while scrolling down (after the hero) and brings it back on any scroll up,
+ * so only one bar is ever pinned. Publishes its visible height as --demo-nav-h for other sticky bits.
+ */
+function useHideOnScroll(threshold = 360) {
+  const [hidden, setHidden] = useState(false)
+  useEffect(() => {
+    let last = window.scrollY
+    let frame = 0
+    const onScroll = () => {
+      if (frame) return
+      frame = requestAnimationFrame(() => {
+        frame = 0
+        const y = window.scrollY
+        if (Math.abs(y - last) < 8) return
+        setHidden(y > last && y > threshold)
+        last = y
+      })
+    }
+    window.addEventListener('scroll', onScroll, { passive: true })
+    return () => {
+      window.removeEventListener('scroll', onScroll)
+      cancelAnimationFrame(frame)
+    }
+  }, [threshold])
+  useEffect(() => {
+    const root = document.documentElement
+    root.style.setProperty('--demo-nav-h', hidden ? '0px' : '64px')
+    return () => {
+      root.style.removeProperty('--demo-nav-h')
+    }
+  }, [hidden])
+  return [hidden, setHidden] as const
+}
+
 export function DemoNav({ brand, mark, links, right }: { brand: string; mark?: ReactNode; links: { href: string; label: string }[]; right?: ReactNode }) {
+  const [hidden, setHidden] = useHideOnScroll()
   return (
-    <header className="sticky top-11 z-40 border-b" style={{ background: 'var(--d-surface)', borderColor: 'var(--d-line)' }}>
+    <header
+      className="sticky top-0 z-40 border-b transition-transform duration-300 motion-reduce:transition-none"
+      style={{ background: 'var(--d-surface)', borderColor: 'var(--d-line)', transform: hidden ? 'translateY(-100%)' : 'none' }}
+      onFocus={() => setHidden(false)}
+    >
       <div className="wrap flex min-h-16 items-center justify-between gap-4">
         <a href="#top" className="inline-flex min-h-10 items-center gap-2 text-[20px] font-bold tracking-tight" style={{ color: 'var(--d-fg)' }}>
           {mark}
@@ -56,7 +96,7 @@ export function DemoNav({ brand, mark, links, right }: { brand: string; mark?: R
 }
 
 export const DemoSection = ({ id, children, className = '', tone = 'bg' }: { id?: string; children: ReactNode; className?: string; tone?: 'bg' | 'surface' }) => (
-  <section id={id} className={`scroll-mt-32 ${className}`} style={{ background: tone === 'surface' ? 'var(--d-surface)' : 'var(--d-bg)' }}>
+  <section id={id} className={`scroll-mt-20 ${className}`} style={{ background: tone === 'surface' ? 'var(--d-surface)' : 'var(--d-bg)' }}>
     <div className="wrap py-12 md:py-20">{children}</div>
   </section>
 )

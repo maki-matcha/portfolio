@@ -194,7 +194,7 @@ export default function RestaurantDemo() {
 
       <DemoSection id="menu">
         <DemoHeading eyebrow="Menu" title="Today’s kusina" text="Every ulam comes with garlic rice. Cooked fresh daily from 10 AM until sold out." />
-        <nav aria-label="Menu categories" className="sticky top-[108px] z-20 -mx-5 mt-6 overflow-x-auto border-y px-5 py-2 md:mx-0 md:rounded-[var(--d-radius)] md:border md:px-3" style={{ background: 'var(--d-bg)', borderColor: 'var(--d-line)' }}>
+        <nav aria-label="Menu categories" className="sticky top-[var(--demo-nav-h,64px)] z-20 transition-[top] duration-300 motion-reduce:transition-none -mx-5 mt-6 overflow-x-auto border-y px-5 py-2 md:mx-0 md:rounded-[var(--d-radius)] md:border md:px-3" style={{ background: 'var(--d-bg)', borderColor: 'var(--d-line)' }}>
           <ul className="flex gap-2 whitespace-nowrap">
             {categories.map((c) => (
               <li key={c.id}>
@@ -209,7 +209,7 @@ export default function RestaurantDemo() {
         <div className="mt-8 grid grid-cols-1 gap-10 lg:grid-cols-[minmax(0,1fr)_360px]">
           <div className="space-y-12">
             {categories.map((c) => (
-              <section key={c.id} id={`cat-${c.id}`} aria-labelledby={`h-${c.id}`} className="scroll-mt-44">
+              <section key={c.id} id={`cat-${c.id}`} aria-labelledby={`h-${c.id}`} className="scroll-mt-36">
                 <h3 id={`h-${c.id}`} className="text-[26px] font-extrabold">{c.label}</h3>
                 <ul className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2">
                   {c.dishes.map((d) => {
@@ -248,23 +248,22 @@ export default function RestaurantDemo() {
                 </ul>
               </section>
             ))}
+            {/* Mobile order bar: pinned only while browsing dishes */}
+            {count > 0 && (
+              <div className="sticky bottom-3 z-30 lg:hidden">
+                <Button asChild variant="demoPrimary" w="full" size="lg">
+                  <a href="#order-panel">
+                    View order · {count} {count === 1 ? 'item' : 'items'} · {peso(total)}
+                  </a>
+                </Button>
+              </div>
+            )}
           </div>
-          <aside id="order-panel" aria-label="Your order" className="scroll-mt-32 lg:sticky lg:top-32 lg:self-start">
+          <aside id="order-panel" aria-label="Your order" className="scroll-mt-24 lg:sticky lg:top-[calc(var(--demo-nav-h,64px)+24px)] lg:self-start lg:transition-[top] lg:duration-300">
             {OrderPanel}
           </aside>
         </div>
       </DemoSection>
-
-      {/* Mobile order bar */}
-      {count > 0 && (
-        <div className="sticky bottom-0 z-30 border-t p-3 lg:hidden" style={{ background: 'var(--d-surface)', borderColor: 'var(--d-line)' }}>
-          <Button asChild variant="demoPrimary" w="full" size="lg">
-            <a href="#order-panel">
-              View order · {count} {count === 1 ? 'item' : 'items'} · {peso(total)}
-            </a>
-          </Button>
-        </div>
-      )}
 
       <DemoSection id="about" tone="surface">
         <div className="grid grid-cols-1 items-center gap-10 md:grid-cols-2">
