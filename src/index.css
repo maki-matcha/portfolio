@@ -1,45 +1,104 @@
-* {
-  box-sizing: border-box;
+/*
+ * Cascade order: Tailwind theme vars → Chakra (reset, base, tokens, recipes) → Tailwind utilities.
+ * Tailwind's preflight/base is NOT imported: Chakra's reset is the only reset.
+ * Chakra style props are unlayered, so they win over everything (use them on Chakra components;
+ * use Tailwind utilities for layout on plain elements).
+ */
+@layer theme, reset, base, tokens, recipes, utilities;
+
+@import 'tailwindcss/theme.css' layer(theme);
+@import 'tailwindcss/utilities.css' layer(utilities);
+
+@import '@fontsource/allura/latin-400.css';
+@import '@fontsource-variable/inter/wght.css';
+
+@font-face {
+  font-family: 'Anton';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('/fonts/anton-latin-400.woff2') format('woff2');
 }
 
-html {
-  scroll-behavior: smooth;
+/* Tailwind reads the same tokens Chakra generated from src/theme/tokens.ts. No hex codes here. */
+@theme inline {
+  --color-*: initial;
+  --color-white: #fff;
+  --color-transparent: transparent;
+  --color-ivory: var(--chakra-colors-ivory);
+  --color-ink: var(--chakra-colors-ink);
+  --color-blue-50: var(--chakra-colors-blue-50);
+  --color-blue-100: var(--chakra-colors-blue-100);
+  --color-blue-200: var(--chakra-colors-blue-200);
+  --color-blue-500: var(--chakra-colors-blue-500);
+  --color-blue-600: var(--chakra-colors-blue-600);
+  --color-blue-700: var(--chakra-colors-blue-700);
+  --color-orange-50: var(--chakra-colors-orange-50);
+  --color-orange-500: var(--chakra-colors-orange-500);
+  --color-orange-700: var(--chakra-colors-orange-700);
+  --color-line: var(--chakra-colors-stone-200);
+  --color-muted: var(--chakra-colors-stone-600);
+  --font-display: var(--chakra-fonts-display);
+  --font-script: var(--chakra-fonts-script);
+  --font-body: var(--chakra-fonts-body);
+  --radius-sm: var(--chakra-radii-sm);
+  --radius-md: var(--chakra-radii-md);
+  --radius-lg: var(--chakra-radii-lg);
 }
 
-body {
-  margin: 0;
-  min-height: 100vh;
-  background: #ECEFF1;
-  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
-    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
-    sans-serif;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-  overflow-x: hidden;
-}
-
-#root {
+/* Shared column: header, sections and footer all use this. Side padding only. */
+@utility wrap {
   width: 100%;
-  min-height: 100vh;
-}
-
-code {
-  font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New',
-    monospace;
-}
-
-/* Mobile-friendly touch targets */
-@media (max-width: 768px) {
-  button, a, [role="button"] {
-    min-height: 44px;
-    min-width: 44px;
+  max-width: 1240px;
+  margin-inline: auto;
+  padding-inline: 20px;
+  @media (min-width: 768px) {
+    padding-inline: 32px;
   }
 }
 
-/* Prevent horizontal scroll on mobile */
-@media (max-width: 480px) {
-  body, html {
-    width: 100%;
-    overflow-x: hidden;
+/* Section rhythm: 48px desktop, 32px phone. */
+@utility section-y {
+  padding-block: 32px;
+  @media (min-width: 768px) {
+    padding-block: 48px;
+  }
+}
+
+@utility hairline {
+  border-color: var(--chakra-colors-stone-200);
+}
+
+@utility label-caps {
+  font-family: var(--chakra-fonts-body);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+@utility display {
+  font-family: var(--chakra-fonts-display);
+  font-weight: 400;
+  text-transform: uppercase;
+  line-height: 0.92;
+  letter-spacing: 0.005em;
+}
+
+@utility nowrap-code {
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+#root {
+  overflow-x: clip;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
   }
 }
