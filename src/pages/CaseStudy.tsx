@@ -14,8 +14,8 @@ export default function CaseStudyPage() {
 
   return (
     <>
-      <Seo title={`${c.name} case study`} description={c.summary} image={c.cover} path={c.path} />
-      <PageHeader label={`Case study · ${c.type}`} title={c.name} intro={c.summary}>
+      <Seo title={`${c.name} project`} description={c.summary} image={c.cover} path={c.path} />
+      <PageHeader label={`Project · ${c.type}`} title={c.name} intro={c.summary}>
         <div className="mt-6 flex flex-wrap items-center gap-3">
           <Badge>{c.badge}</Badge>
           {c.liveUrl && (

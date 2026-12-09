@@ -54,7 +54,7 @@ export function ProjectCard({
         </div>
         {featured ? (
           <span className="inline-flex h-10 items-center gap-2 rounded-full bg-blue-500 px-4 text-[15px] font-bold text-white">
-            <span className="hidden sm:inline">Case study</span>
+            <span className="hidden sm:inline">View project</span>
             <LuArrowRight aria-hidden="true" className="transition-transform duration-200 group-hover:translate-x-1" />
           </span>
         ) : (

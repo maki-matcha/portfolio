@@ -9,11 +9,11 @@ import { caseStudies, collegeProjects } from '../content/projects'
 export default function Work() {
   return (
     <>
-      <Seo title="Work" description="Client case studies and school projects by Vincent Louise Collamat." path="/work" />
+      <Seo title="Work" description="Client projects and school projects by Vincent Louise Collamat." path="/work" />
       <PageHeader
         label="Selected work"
         title="Work"
-        intro="Real projects for real clients, written up as case studies — followed by the projects I built in college and during my internship."
+        intro="Real projects for real clients, followed by the projects I built in college and during my internship."
       />
 
       {/* Client work — built for many, one today */}
@@ -30,7 +30,7 @@ export default function Work() {
           <RevealItem>
             <div className="flex h-full flex-col justify-between gap-6 rounded-md border border-dashed border-line p-6">
               <div>
-                <Label className="text-muted">Next case study</Label>
+                <Label className="text-muted">Next project</Label>
                 <p className="display mt-3 text-[34px] leading-none text-ink">Could be yours</p>
                 <p className="mt-3 text-[15px] text-muted">I take on a small number of client projects at a time, so each one gets full attention.</p>
               </div>
