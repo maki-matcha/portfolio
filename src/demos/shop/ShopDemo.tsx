@@ -120,7 +120,7 @@ export default function ShopDemo() {
             </div>
           </div>
         </div>
-        <figure className="wrap mt-10 pb-12 md:mt-14 md:pb-16">
+        <figure className="wrap mt-10 pb-8 md:mt-14 md:pb-10">
           <img src={hero} alt="A calm living room with a sofa and woven textures" fetchPriority="high" className="aspect-[4/3] w-full object-cover sm:aspect-[16/9] lg:aspect-[21/9]" style={{ borderRadius: 'var(--d-radius)' }} />
           <figcaption className="mt-3 flex flex-wrap justify-between gap-x-6 gap-y-1 text-[14px]" style={{ color: 'var(--d-muted)' }}>
             <span>The living room edit — abaca, rattan and cotton</span>
@@ -130,8 +130,8 @@ export default function ShopDemo() {
       </section>
 
       {/* Value strip */}
-      <div className="border-b" style={{ borderColor: 'var(--d-line)', background: 'var(--d-surface)' }}>
-        <ul className="wrap grid grid-cols-1 gap-3 py-5 text-[15px] sm:grid-cols-3">
+      <div className="border-y" style={{ borderColor: 'var(--d-line)', background: 'var(--d-surface)' }}>
+        <ul className="wrap grid grid-cols-1 gap-3 py-5 text-[15px] md:flex md:items-center md:justify-between md:gap-6">
           {[
             [LuTruck, `Free shipping over ${peso(FREE_SHIPPING_OVER)}`],
             [LuHandHeart, 'Fair pay for every maker'],

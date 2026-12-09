@@ -122,8 +122,8 @@ export default function PcDemo() {
         }
       />
 
-      <section aria-labelledby="hero-h" className="border-b" style={{ borderColor: 'var(--d-line)', background: 'radial-gradient(ellipse at 85% 15%, color-mix(in srgb, var(--d-accent) 20%, transparent) 0%, transparent 55%), radial-gradient(ellipse at 10% 100%, color-mix(in srgb, var(--d-primary) 12%, transparent) 0%, transparent 50%), var(--d-bg)' }}>
-        <div className="wrap grid grid-cols-1 gap-10 py-12 md:py-20 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)] lg:items-center lg:gap-14">
+      <section aria-labelledby="hero-h" style={{ borderColor: 'var(--d-line)', background: 'radial-gradient(ellipse at 85% 15%, color-mix(in srgb, var(--d-accent) 20%, transparent) 0%, transparent 55%), radial-gradient(ellipse at 10% 100%, color-mix(in srgb, var(--d-primary) 12%, transparent) 0%, transparent 50%), var(--d-bg)' }}>
+        <div className="wrap grid grid-cols-1 gap-10 pt-12 pb-10 md:pt-20 md:pb-14 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)] lg:items-center lg:gap-14">
           <div>
             <p className="inline-flex items-center gap-2 border px-3 py-1.5 text-[13px] font-semibold" style={{ borderColor: 'var(--d-line)', borderRadius: 'var(--d-radius)' }}>
               <span aria-hidden="true" className="size-2 rounded-full" style={{ background: 'var(--d-primary)' }} /> In stock · Gilmore, Quezon City
@@ -166,8 +166,8 @@ export default function PcDemo() {
       </section>
 
       {/* Value strip */}
-      <div className="border-b" style={{ borderColor: 'var(--d-line)', background: 'var(--d-surface)' }}>
-        <ul className="wrap grid grid-cols-1 gap-3 py-5 text-[15px] sm:grid-cols-3">
+      <div className="border-y" style={{ borderColor: 'var(--d-line)', background: 'var(--d-surface)' }}>
+        <ul className="wrap grid grid-cols-1 gap-3 py-5 text-[15px] lg:flex lg:items-center lg:justify-between lg:gap-6">
           {[
             [LuShieldCheck, 'Official warranty on every part'],
             [LuPackageCheck, 'Tested before release'],

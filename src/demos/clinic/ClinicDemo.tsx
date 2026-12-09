@@ -139,7 +139,7 @@ export default function ClinicDemo() {
             </div>
           </div>
         </div>
-        <ul className="wrap grid grid-cols-1 gap-4 py-12 sm:grid-cols-3 md:py-16">
+        <ul className="wrap grid grid-cols-1 gap-4 pt-10 sm:grid-cols-3 md:pt-14">
           {[
             ['#exams', LuStethoscope, 'Find your exam', 'Prices, timing and how to prepare'],
             ['#book', LuCalendarCheck, 'Book a slot', 'Send a request with your referral'],
