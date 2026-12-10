@@ -1,6 +1,6 @@
 import '@fontsource-variable/space-grotesk'
 import { Button } from '@chakra-ui/react'
-import { useMemo, useState, type ChangeEvent } from 'react'
+import { lazy, Suspense, useMemo, useState, type ChangeEvent } from 'react'
 import { LuCircleAlert, LuCircleCheck, LuCpu, LuPackageCheck, LuShieldCheck, LuShoppingCart, LuTrash2, LuWrench, LuZap } from 'react-icons/lu'
 import hero from '../../assets/demos/pc/hero.webp'
 import buildPhoto from '../../assets/demos/pc/build.webp'
@@ -10,6 +10,14 @@ import { palettes } from '../palettes'
 import { FREE_ASSEMBLY_OVER, parts, presets, SHIPPING, shelves, slots, sortParts, type Category } from './data'
 
 const byId = (id: string) => parts.find((p) => p.id === id)!
+const Build3D = lazy(() => import('./Build3D'))
+
+/** Jump from a part in the 3D view to its menu in the planner. */
+const focusSlot = (cat: Category) => {
+  const el = document.getElementById(`slot-${cat}`)
+  el?.scrollIntoView({ behavior: 'smooth', block: 'center' })
+  el?.focus({ preventScroll: true })
+}
 type Step = 'cart' | 'checkout' | 'done'
 type Ship = 'pickup' | 'metro' | 'province'
 type Pay = 'gcash' | 'bank' | 'cod'
@@ -269,7 +277,11 @@ export default function PcDemo() {
         </div>
 
         <div className="mt-8 grid grid-cols-1 gap-8 lg:grid-cols-[minmax(0,1fr)_380px]">
-          <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-1">
+          <div className="min-w-0">
+          <Suspense fallback={<div className="aspect-[4/3] w-full animate-pulse sm:aspect-[16/10]" style={{ background: 'var(--d-bg)', borderRadius: 'var(--d-radius)' }} aria-label="Loading 3D preview" />}>
+            <Build3D build={build} onPick={focusSlot} />
+          </Suspense>
+          <div className="mt-6 grid grid-cols-1 gap-4 md:grid-cols-2">
             {slots.map((s) => (
               <SelectField
                 key={s.cat}
@@ -280,6 +292,7 @@ export default function PcDemo() {
                 options={[{ value: '', label: 'Choose…' }, ...parts.filter((p) => p.cat === s.cat).map((p) => ({ value: p.id, label: `${p.name} — ${peso(p.price)}` }))]}
               />
             ))}
+          </div>
           </div>
 
           <aside aria-label="Build summary" className="border p-5 lg:sticky lg:top-[calc(var(--demo-nav-h,64px)+24px)] lg:self-start lg:transition-[top] lg:duration-300" style={{ ...cardStyle, background: 'var(--d-bg)' }}>

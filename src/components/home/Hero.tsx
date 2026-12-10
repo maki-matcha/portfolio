@@ -1,5 +1,5 @@
 import { motion, useReducedMotion } from 'motion/react'
-import { LuDownload, LuGlobe } from 'react-icons/lu'
+import { LuDownload } from 'react-icons/lu'
 import cutoutWebp from '../../assets/me-cutout.webp'
 import cutoutPng from '../../assets/me-cutout.png'
 import { profile } from '../../content/profile'
@@ -83,9 +83,6 @@ export function Hero() {
             </motion.p>
             <motion.p {...fadeUp(1.05)} className="mt-4 max-w-[44ch] text-[16px] text-muted">
               {profile.heroBio}
-            </motion.p>
-            <motion.p {...fadeUp(1.1)} className="label-caps mt-5 inline-flex items-center gap-2 text-ink">
-              <LuGlobe aria-hidden="true" size={16} /> Available worldwide
             </motion.p>
             <motion.div {...fadeUp(1.15)} className="mt-6 flex flex-wrap gap-3">
               <ButtonLink to="/work" size="lg" arrow>

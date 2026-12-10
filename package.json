@@ -23,11 +23,14 @@
     "@fontsource-variable/space-grotesk": "^5.3.1",
     "@fontsource/allura": "^5.3.1",
     "@fontsource/anton": "^5.3.1",
+    "@react-three/drei": "^10.7.9",
+    "@react-three/fiber": "^9.8.2",
     "motion": "^15.0.2",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "react-icons": "^5.7.0",
-    "react-router-dom": "^7.18.7"
+    "react-router-dom": "^7.18.7",
+    "three": "^0.187.0"
   },
   "devDependencies": {
     "@chakra-ui/cli": "^3.38.0",
@@ -35,6 +38,7 @@
     "@types/node": "^26.6.11",
     "@types/react": "^19.3.3",
     "@types/react-dom": "^19.3.0",
+    "@types/three": "^0.187.0",
     "@vitejs/plugin-react": "^6.3.1",
     "sharp": "^0.35.6",
     "tailwindcss": "^4.3.5",

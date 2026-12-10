@@ -56,7 +56,6 @@ export default function Contact() {
                   </li>
                 ))}
               </ol>
-              <p className="mt-8 font-script text-[44px] leading-none">{profile.signature}</p>
             </div>
           </Reveal>
         </div>
