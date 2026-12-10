@@ -43,7 +43,7 @@ export default function Home() {
 
       {/* Three-column band */}
       <section aria-label="Education, process and approach" className="wrap section-y">
-        <div className="grid grid-cols-1 border-y border-ink lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)_minmax(0,0.9fr)]">
+        <div data-maki-platform className="grid grid-cols-1 border-y border-ink lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)_minmax(0,0.9fr)]">
           <Reveal className="py-8 lg:border-r lg:border-line lg:pr-8">
             <SectionTitle as="h2" sparkle>
               Education &amp; skills

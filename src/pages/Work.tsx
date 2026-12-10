@@ -29,7 +29,7 @@ export default function Work() {
             </RevealItem>
           ))}
           <RevealItem>
-            <div className="flex h-full flex-col gap-5 rounded-md border border-dashed border-line p-6">
+            <div data-maki-platform className="flex h-full flex-col gap-5 rounded-md border border-dashed border-line p-6">
               <div>
                 <Label className="text-muted">Next project</Label>
                 <p className="display mt-3 text-[34px] leading-none text-ink">Could be yours</p>
@@ -83,7 +83,7 @@ export default function Work() {
         <RevealGroup as="ul" className="mt-8 grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
           {collegeProjects.map((p, i) => (
             <RevealItem as="li" key={p.name}>
-              <article className="flex h-full flex-col rounded-md border border-line bg-ivory p-3 transition hover:-translate-y-0.5 hover:border-orange-500">
+              <article data-maki-platform data-maki-peek className="flex h-full flex-col rounded-md border border-line bg-ivory p-3 transition hover:-translate-y-0.5 hover:border-orange-500">
                 <div className="relative aspect-[16/10] overflow-hidden rounded-sm border border-line bg-blue-50">
                   {p.image ? (
                     <img src={p.image} alt={`${p.name} screenshot`} loading="lazy" decoding="async" className="size-full object-cover object-top" />

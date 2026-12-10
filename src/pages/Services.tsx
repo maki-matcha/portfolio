@@ -19,7 +19,7 @@ export default function Services() {
         <RevealGroup as="ul" className="grid grid-cols-1 gap-5 md:grid-cols-2">
           {services.map((s, i) => (
             <RevealItem as="li" key={s.title}>
-              <article className="flex h-full flex-col rounded-md border border-line bg-ivory p-6 transition hover:-translate-y-0.5 hover:border-orange-500 md:p-7">
+              <article data-maki-platform className="flex h-full flex-col rounded-md border border-line bg-ivory p-6 transition hover:-translate-y-0.5 hover:border-orange-500 md:p-7">
                 <div className="flex items-start justify-between gap-4">
                   <CircleIcon icon={s.icon} size={52} />
                   <NumberLabel n={i + 1} className="text-[44px] leading-none" />

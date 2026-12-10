@@ -36,6 +36,8 @@ function DemoCard({ d, n, wide }: { d: DemoMeta; n: number; wide: boolean }) {
     <Link
       to={d.path}
       {...handlers}
+      data-maki-platform
+      data-maki-peek
       className={`group flex h-full flex-col rounded-md border border-line bg-ivory p-3 transition [-webkit-touch-callout:none] hover:-translate-y-0.5 hover:border-orange-500 ${wide ? 'lg:grid lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:items-center lg:gap-6' : ''}`}
     >
       <div className="relative aspect-[16/10] overflow-hidden rounded-sm border border-line select-none">

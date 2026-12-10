@@ -5,6 +5,7 @@ import { Header } from './components/Header'
 import { Footer } from './components/Footer'
 import { AppToaster } from './components/toaster'
 import Home from './pages/Home'
+import { Mascot } from './mascot/Mascot'
 
 const Work = lazy(() => import('./pages/Work'))
 const CaseStudyPage = lazy(() => import('./pages/CaseStudy'))
@@ -20,6 +21,8 @@ const CoffeeDemo = lazy(() => import('./demos/coffee/CoffeeDemo'))
 const RestaurantDemo = lazy(() => import('./demos/restaurant/RestaurantDemo'))
 const PcDemo = lazy(() => import('./demos/pc/PcDemo'))
 const ClinicDemo = lazy(() => import('./demos/clinic/ClinicDemo'))
+// dev-only preview of every Maki animation
+const MascotDev = import.meta.env.DEV ? lazy(() => import('./mascot/MascotDev')) : null
 
 /** Keeps the old page on screen while it fades out. */
 function FrozenOutlet() {
@@ -86,6 +89,16 @@ export default function App() {
           <Route path="/contact" element={<Contact />} />
           <Route path="*" element={<NotFound />} />
         </Route>
+        {MascotDev && (
+          <Route
+            path="/dev/mascot"
+            element={
+              <Suspense fallback={null}>
+                <MascotDev />
+              </Suspense>
+            }
+          />
+        )}
         {/* Demos are standalone mini-sites: their own shell, no portfolio header. */}
         <Route element={<AnimatedOutlet />}>
           <Route path="/demos/shop" element={<ShopDemo />} />
@@ -97,6 +110,7 @@ export default function App() {
         </Route>
       </Routes>
       <AppToaster />
+      <Mascot />
     </BrowserRouter>
   )
 }

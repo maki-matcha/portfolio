@@ -5,6 +5,7 @@ import { LuMail } from 'react-icons/lu'
 import { profile } from '../content/profile'
 import { navItems } from './Header'
 import { Sparkle } from './ui'
+import { makiSettings, useMakiSettings } from '../mascot/settings'
 
 export const socials = [
   { label: 'GitHub', href: profile.github, icon: SiGithub },
@@ -12,9 +13,30 @@ export const socials = [
   { label: 'Email', href: `mailto:${profile.email}`, icon: LuMail },
 ]
 
+const toggle =
+  'inline-flex min-h-10 items-center text-[15px] font-bold text-blue-600 underline-offset-4 hover:underline max-[860px]:min-h-11'
+
+/** Footer controls for Maki, the pixel mascot: show/hide and sound (saved). */
+function MakiToggles() {
+  const { hidden, sound } = useMakiSettings()
+  return (
+    <div className="wrap flex flex-wrap items-center gap-x-8 pb-5 text-[13px] text-muted">
+      <span>Maki, the pixel mascot:</span>
+      <button type="button" className={toggle} aria-pressed={!hidden} onClick={() => makiSettings.set({ hidden: !hidden })}>
+        {hidden ? 'Show Maki' : 'Hide Maki'}
+      </button>
+      {!hidden && (
+        <button type="button" className={toggle} aria-pressed={sound} onClick={() => makiSettings.set({ sound: !sound })}>
+          {sound ? 'Sound: on' : 'Sound: off'}
+        </button>
+      )}
+    </div>
+  )
+}
+
 export function Footer() {
   return (
-    <footer className="mt-16 border-t border-ink md:mt-24">
+    <footer data-maki-platform className="mt-16 border-t border-ink md:mt-24">
       <div className="wrap grid grid-cols-1 gap-8 py-10 md:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)_minmax(0,auto)] md:items-start">
         <div>
           <Link to="/" className="display inline-flex min-h-10 items-center gap-2 text-[28px] text-ink">
@@ -54,6 +76,7 @@ export function Footer() {
         <span>© {new Date().getFullYear()} {profile.fullName}</span>
         <span>Built with React, Chakra UI, Tailwind and Motion.</span>
       </div>
+      <MakiToggles />
     </footer>
   )
 }

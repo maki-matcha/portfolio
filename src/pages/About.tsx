@@ -68,7 +68,7 @@ export default function About() {
 
       <section aria-labelledby="education" className="wrap section-y">
         <SectionTitle id="education">Education</SectionTitle>
-        <ul className="mt-6 border-y border-line">
+        <ul data-maki-platform className="mt-6 border-y border-line">
           {education.map((e) => (
             <li key={e.degree} className="flex flex-wrap items-baseline justify-between gap-3 py-4">
               <span>

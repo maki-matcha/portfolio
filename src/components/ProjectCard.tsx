@@ -32,6 +32,8 @@ export function ProjectCard({
   return (
     <Link
       to={to}
+      data-maki-platform
+      data-maki-peek
       className={`group flex h-full flex-col rounded-md border p-3 transition duration-200 hover:-translate-y-0.5 hover:border-orange-500 focus-visible:border-orange-500 ${
         featured ? 'border-blue-200 bg-blue-50' : 'border-line bg-ivory'
       }`}
