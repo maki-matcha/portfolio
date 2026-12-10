@@ -6,7 +6,7 @@
 type Note = { f: number; f2?: number; d: number; wave?: OscillatorType | 'noise'; at?: number; v?: number }
 
 const SOUNDS: Record<string, Note[]> = {
-  step: [{ f: 180, f2: 120, d: 0.03, wave: 'triangle', v: 0.5 }],
+  step: [{ f: 150, f2: 110, d: 0.025, wave: 'triangle', v: 0.2 }], // a soft pat, not a tick
   jump: [{ f: 260, f2: 620, d: 0.12, wave: 'square', v: 0.5 }],
   land: [{ f: 140, f2: 60, d: 0.08, wave: 'triangle' }, { f: 0, d: 0.05, wave: 'noise', v: 0.3 }],
   pop: [{ f: 520, f2: 880, d: 0.06, wave: 'square', v: 0.5 }],

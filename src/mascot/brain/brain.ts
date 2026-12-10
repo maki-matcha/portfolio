@@ -657,7 +657,9 @@ export class Brain {
     }
 
     const dist = tx - this.x
-    if (Math.abs(dist) > 6) {
+    // standing still, small cursor moves don't make him shuffle: he only sets
+    // off when the target is 32 px away, then walks until he's within 6 px
+    if (Math.abs(dist) > (this.state === 'follow' ? 6 : 32)) {
       const run = Math.abs(dist) > 220
       const dir = dist > 0 ? 1 : -1
       if (this.state === 'idle' || dir !== this.dir) this.fx.dust(this.x, this.y, S, 3)
@@ -671,8 +673,9 @@ export class Brain {
         else this.x = clamp(this.x, lo, hi)
         return
       }
-      // footsteps on contact frames
-      if ((this.anim.i === 0 || this.anim.i === 4) && this.anim.i !== this.stepFrame) this.sound('step', 120)
+      // footsteps only while running (walking is silent), on contact frames,
+      // never on the first frame of a run
+      if (run && this.stateT > 0.2 && (this.anim.i === 0 || this.anim.i === 3) && this.anim.i !== this.stepFrame) this.sound('step', 150)
       this.stepFrame = this.anim.i
       if (run && Math.random() < dt * 6) this.fx.spawn('speed', this.x - dir * 20 * S, this.y - rand(8, 30) * S, { vx: -dir * 120, life: 0.2, size: S, color: '#D9DEE6' })
       return
